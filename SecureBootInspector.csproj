@@ -1,0 +1,25 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>SecureBootInspector</AssemblyName>
+    <RootNamespace>SecureBootInspector</RootNamespace>
+    <Version>1.0.0</Version>
+    <Authors>Dr. René Bäder (PhDs)</Authors>
+    <Copyright>Copyright by Dr. René Bäder (PhDs)</Copyright>
+    <PackageLicenseExpression>GPL-3.0-or-later</PackageLicenseExpression>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="Assets\SecureBootInspector.ico">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      <TargetPath>SecureBootInspector.ico</TargetPath>
+    </Content>
+  </ItemGroup>
+
+</Project>
