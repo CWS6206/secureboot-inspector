@@ -82,9 +82,7 @@ public partial class Form1 : Form
         var split = new SplitContainer
         {
             Dock = DockStyle.Fill,
-            Orientation = Orientation.Horizontal,
-            Panel1MinSize = 180,
-            Panel2MinSize = 260
+            Orientation = Orientation.Horizontal
         };
 
         _summary.Dock = DockStyle.Fill;
@@ -112,12 +110,36 @@ public partial class Form1 : Form
         Controls.Add(copyright);
         Controls.Add(header);
 
-        Shown += (_, _) =>
+        Shown += (_, _) => ConfigureSplitContainer(split);
+        split.SizeChanged += (_, _) => ConfigureSplitContainer(split);
+    }
+
+    private static void ConfigureSplitContainer(SplitContainer split)
+    {
+        const int panel1MinSize = 180;
+        const int panel2MinSize = 260;
+
+        if (split.Height <= split.SplitterWidth)
         {
-            var targetDistance = Math.Max(split.Panel1MinSize, split.Height / 3);
-            var maxDistance = Math.Max(split.Panel1MinSize, split.Height - split.Panel2MinSize);
-            split.SplitterDistance = Math.Min(targetDistance, maxDistance);
-        };
+            return;
+        }
+
+        var availableHeight = split.Height - split.SplitterWidth;
+        var safePanel1MinSize = Math.Min(panel1MinSize, availableHeight);
+        var safePanel2MinSize = Math.Min(panel2MinSize, Math.Max(0, availableHeight - safePanel1MinSize));
+
+        split.Panel1MinSize = safePanel1MinSize;
+        split.Panel2MinSize = safePanel2MinSize;
+
+        var minDistance = split.Panel1MinSize;
+        var maxDistance = split.Height - split.SplitterWidth - split.Panel2MinSize;
+        if (maxDistance < minDistance)
+        {
+            return;
+        }
+
+        var targetDistance = Math.Max(minDistance, availableHeight / 3);
+        split.SplitterDistance = Math.Min(targetDistance, maxDistance);
     }
 
     private void TryLoadWindowIcon()
